@@ -1,0 +1,214 @@
+\chapter*{4. Results and Discussion}
+\addcontentsline{toc}{chapter}{4. Results and Discussion}
+\setcounter{chapter}{4}
+\setcounter{section}{0}
+
+\label{Chapter4}
+
+\begin{sloppypar}
+
+\section{Vehicular Dynamics and Traffic Scenario Analysis}
+
+The generated vehicular traffic scenario simulates realistic driving interactions between Vehicle A and Vehicle B under dynamic traffic conditions. The simulation includes speed variations, overtaking behavior, and braking events occurring over time.
+
+Figure 4.1 shows the speed profiles and detected braking signals for both vehicles. Vehicle B demonstrates more aggressive driving behavior with frequent overtaking and braking events, while Vehicle A maintains relatively smoother speed variation. The braking signals correspond to rapid deceleration periods identified using acceleration-based brake detection.
+
+The generated traffic environment provides realistic vehicular interaction data required for semantic communication, semantic understanding, and intelligent traffic analysis within the proposed framework.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../Figures/VehicleA_B_Dynamics.jpg}
+    \caption{Vehicle A versus Vehicle B Dynamics with Realistic Braking and Overtaking}
+    \label{fig:vehicle_dynamics}
+\end{figure}
+
+\section{Training Performance Analysis}
+
+The training performance of the proposed semantic communication framework is evaluated using training and validation loss curves obtained during semantic autoencoder training.
+
+Figure 4.2 shows that both training loss and validation loss decrease rapidly during the initial epochs and gradually stabilize as training progresses. The convergence of both curves indicates that the model successfully learns meaningful latent semantic representations from the vehicular sequences without severe overfitting.
+
+The low final loss values demonstrate the effectiveness of the LSTM-based semantic encoder-decoder architecture in reconstructing important vehicular information such as speed, acceleration, braking behavior, and traffic interaction patterns.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/TrainLoss.jpg}
+    \caption{Training and Validation Loss Curves}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Mean Square Analysis}
+
+The reconstruction performance of the proposed semantic communication framework is evaluated using Mean Squared Error (MSE) between the original vehicular data and the reconstructed semantic outputs.
+
+Figure 4.3 presents the MSE values for bidirectional semantic communication between Vehicle A and Vehicle B. The obtained MSE values remain relatively low for both communication directions, indicating effective semantic reconstruction and preservation of important vehicular information after wireless transmission.
+
+The results demonstrate that the proposed framework successfully maintains meaningful semantic information related to vehicular dynamics and traffic behavior despite the presence of wireless channel impairments such as fading, noise, latency, and packet loss.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/SemanticMSE.jpg}
+    \caption{Mean Squared Error Analysis for Bidirectional Semantic Communication}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Traditional versus Semantic Communication Analysis}
+
+A comparative analysis is performed between traditional wireless communication and the proposed semantic communication framework using Mean Squared Error (MSE) evaluation.
+
+Figure 4.4 shows that the proposed semantic communication framework achieves significantly lower reconstruction error compared to traditional communication for both communication directions. Traditional communication experiences extremely large MSE values due to direct transmission of raw vehicular information through noisy wireless channels.
+
+In contrast, the semantic communication framework preserves important vehicular meaning using compact latent semantic representations, resulting in substantially improved reconstruction performance and communication robustness.
+
+The results validate the effectiveness of semantic communication for intelligent vehicular systems operating under realistic wireless channel conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/Sem_Tra_Comm.jpg}
+    \caption{Traditional versus Semantic Communication Performance Comparison}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Vehicle Mobility and Traffic Interaction Analysis}
+
+The generated intelligent transportation system scenario demonstrates realistic vehicular mobility, traffic interaction, and lane-changing behavior involving Vehicle A, Vehicle B, and an ambulance vehicle.
+
+The speed variation graph shows dynamic driving behavior under changing traffic conditions. Both vehicles adjust their speeds in response to traffic congestion, surrounding vehicle movement, and ambulance activity. The ambulance maintains consistently high speed, representing emergency vehicle movement within the traffic environment.
+
+The vehicle position analysis illustrates continuous movement of all vehicles over time, showing realistic vehicular progression within the simulated road environment. The ambulance vehicle moves significantly faster than the other vehicles, reflecting emergency traffic conditions.
+
+The lane-change behavior graph demonstrates overtaking and lane-switching activity performed by the vehicles during traffic interaction. Temporary lane transitions occur during overtaking and traffic adjustment scenarios before vehicles return to the main lane.
+
+These results confirm that the proposed framework successfully simulates realistic intelligent transportation system scenarios required for semantic communication and semantic traffic understanding analysis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/UrbanITS.jpg}
+    \caption{Urban ITS Vehicle Speed Analysis}
+    \label{fig:train_loss}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/VehiclePositions.jpg}
+    \caption{Vehicle Position Analysis}
+    \label{fig:train_loss}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/LaneChange.jpg}
+    \caption{Lane Change Behavior Analysis}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Closed-Loop Vehicular Interaction Analysis}
+
+The proposed framework successfully demonstrates closed-loop semantic interaction between Vehicle A and Vehicle B using semantic understanding of surrounding traffic conditions. Both vehicles dynamically adjust their driving behavior based on reconstructed semantic information received through the UAV-assisted communication framework.
+
+The speed interaction graph shows cooperative vehicular behavior under varying traffic conditions and ambulance movement scenarios. Vehicle speeds change dynamically in response to neighboring vehicle behavior, traffic congestion, and emergency vehicle activity.
+
+The vehicle position analysis illustrates continuous vehicular movement and interaction throughout the simulation period. The ambulance vehicle maintains significantly higher speed and position progression compared to the other vehicles, representing emergency traffic priority conditions.
+
+The lane-change behavior graph demonstrates temporary lane-switching and overtaking activity performed by the vehicles during semantic interaction. The vehicles return to the main lane after completing overtaking maneuvers and traffic adjustments.
+
+These results validate the effectiveness of the proposed semantic communication framework for intelligent traffic awareness, cooperative vehicular behavior, and semantic-driven autonomous interaction.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/ClosedLoop.jpg}
+    \caption{Closed-Loop Urban ITS Interaction Analysis}
+    \label{fig:train_loss}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/VehiclePos.jpg}
+    \caption{Vehicle Position Analysis during Closed-Loop Interaction}
+    \label{fig:train_loss}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/ChangeLane.jpg}
+    \caption{Lane Change Behavior during Semantic Vehicular Interactions}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Semantic Event Timeline Analysis}
+
+The semantic event timeline analysis illustrates the temporal evolution of traffic-related semantic events identified by the proposed framework during vehicular interaction.
+
+Figure 4.11 shows multiple semantic traffic events detected over time, including:
+\begin{itemize}
+    \item ambulance approaching scenarios
+    \item lane-change behavior
+    \item emergency braking events
+    \item overtaking maneuvers
+    \item traffic congestion conditions
+\end{itemize}
+
+The event timeline demonstrates that the proposed semantic communication framework successfully preserves meaningful traffic semantics and identifies dynamic vehicular interaction patterns throughout the communication process.
+
+The results validate the capability of the framework to perform intelligent semantic understanding of surrounding traffic conditions using reconstructed vehicular information under realistic wireless communication environments.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/Timeline.jpg}
+    \caption{Urban ITS Semantic Event Timeline Analysis}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Semantic Reconstruction Analysis}
+
+The semantic reconstruction analysis evaluates the capability of the proposed framework to preserve important vehicular information after semantic encoding, wireless transmission, and semantic decoding.
+
+Figure 4.12 compares the original and reconstructed vehicular signals for speed, acceleration, and braking behavior. The reconstructed outputs closely follow the trends observed in the original vehicular signals despite the presence of wireless channel impairments such as fading, noise, latency, and packet loss.
+
+The results demonstrate that the proposed semantic communication framework successfully preserves meaningful traffic-related semantic information required for intelligent vehicular understanding and decision-making. Although minor reconstruction deviations are present, the overall semantic behavior and traffic patterns remain effectively preserved after transmission.
+
+These results validate the robustness of the semantic encoder-decoder framework for intelligent vehicular semantic communication under realistic wireless communication conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/SemRecon.jpg}
+    \caption{Before versus After Semantic Reconstruction Analysis}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{SNR versus MSE and Semantic Accuracy Analysis}
+
+The robustness of the proposed semantic communication framework under varying wireless channel conditions is evaluated using Signal-to-Noise Ratio (SNR) analysis.
+
+Figure 4.13 shows the variation of Mean Squared Error (MSE), semantic correlation, and semantic accuracy with increasing SNR values. As the SNR increases, the reconstruction error decreases significantly while semantic correlation and semantic accuracy improve steadily.
+
+At low SNR conditions, wireless noise introduces larger reconstruction distortions and reduces semantic preservation quality. However, with increasing SNR, the semantic communication framework achieves more accurate reconstruction and improved semantic understanding capability.
+
+The results demonstrate that the proposed framework maintains stable semantic communication performance under different wireless channel conditions and effectively preserves meaningful vehicular information even in noisy environments.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/SNRvMSE.jpg}
+    \caption{SNR versus MSE, Correlation, and Semantic Accuracy Analysis}
+    \label{fig:train_loss}
+\end{figure}
+
+\section{Latency and Brake Detection Analysis}
+
+The effect of communication latency on semantic vehicular response is analyzed using latency versus reaction delay evaluation and brake detection alignment analysis.
+
+Figure 4.14 shows that reaction delay gradually increases with increasing communication latency. Higher latency values delay semantic information delivery and reduce the responsiveness of vehicular reaction during critical traffic situations such as braking events.
+
+Figure 4.15 compares the true braking signals with the predicted braking signals obtained after semantic reconstruction. The reconstructed braking events closely align with the original braking behavior, indicating that the proposed framework successfully preserves important braking-related semantic information despite wireless communication impairments.
+
+The results demonstrate that the proposed semantic communication framework maintains stable semantic understanding capability and reliable braking event detection under moderate latency conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/LatvReac.jpg}
+    \caption{Latency versus Reaction Delay Analysis}
+    \label{fig:train_loss}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../Figures/Brake.jpg}
+    \caption{Brake Detection Alignment Analysis}
+    \label{fig:train_loss}
+\end{figure}
+\end{sloppypar}

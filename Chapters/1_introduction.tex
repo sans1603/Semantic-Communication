@@ -1,0 +1,50 @@
+% Chapter 1
+
+\chapter*{1. Introduction}
+\addcontentsline{toc}{chapter}{1. Introduction}
+
+\label{Chapter1}
+%\chapter{Introduction} % Main chapter title
+
+%\label{Chapter1} % For referencing the chapter elsewhere, use \ref{Chapter1} 
+
+%----------------------------------------------------------------------------------------
+
+% Define some commands to keep the formatting separated from the content 
+\newcommand{\keyword}[1]{\textbf{#1}}
+\newcommand{\tabhead}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{\bfseries#1}}
+\newcommand{\option}[1]{\texttt{\itshape#1}}
+
+%----------------------------------------------------------------------------------------
+% \addchaptertocentry{ABSTRACT}
+% \begin{center}
+%     {\centering\large\bfseries ABSTRACT}
+% \end{center}
+The rapid advancement of intelligent transportation systems, autonomous driving technologies, and next-generation wireless communication has significantly increased the demand for reliable, efficient, and low-latency vehicular communication systems. Modern vehicles continuously exchange information related to speed, acceleration, braking conditions, vehicle location, road safety, surrounding traffic conditions, and emergency events in order to support intelligent driving decisions and improve overall transportation efficiency. With the increasing number of connected vehicles on roads, traditional communication systems face major challenges in handling large volumes of continuously generated data while maintaining reliable real-time communication in highly dynamic environments.
+
+Conventional vehicular communication systems primarily focus on accurate bit-level transmission of information through wireless channels. Although such systems are capable of delivering data with relatively high reliability, they often require significant bandwidth, increased transmission power, and complex communication resources. In rapidly changing vehicular environments, communication links are heavily affected by fading, interference, mobility, packet loss, latency, and channel instability. As a result, transmitting complete raw information becomes inefficient, especially in situations where only the meaning or intent of the information is important for decision-making. For example, during emergency braking, traffic congestion, or overtaking scenarios, neighboring vehicles are more concerned with understanding the driving situation rather than receiving every bit of sensor data perfectly.
+
+These limitations have motivated the development of semantic communication, which has emerged as a promising paradigm for future wireless communication systems. Unlike traditional communication approaches that prioritize exact reconstruction of transmitted bits, semantic communication focuses on preserving the meaning and task-relevant information contained within the transmitted data. The objective is not merely to reproduce symbols accurately, but to ensure that the receiver correctly interprets the semantic intent of the transmitted message. By transmitting only meaningful semantic features instead of redundant raw information, semantic communication can significantly reduce bandwidth requirements, improve communication efficiency, and enhance robustness under challenging wireless conditions.
+
+Recent advances in deep learning have further accelerated the development of semantic communication systems. Neural networks are capable of learning compact semantic representations from large volumes of sequential and high-dimensional data. In particular, recurrent neural networks and Long Short-Term Memory (LSTM) architectures are highly effective for modeling temporal dependencies in sequential vehicular information such as speed variation, braking behavior, acceleration trends, and vehicle mobility patterns. These deep learning models can learn latent semantic features that preserve essential contextual information while reducing communication overhead.
+
+Another important challenge in vehicular communication is maintaining reliable connectivity in highly mobile and obstructed environments. Direct vehicle-to-vehicle communication may become unreliable due to long communication distances, urban obstacles, signal blockage, or severe wireless fading. To address this issue, Unmanned Aerial Vehicles (UAVs) are increasingly being explored as aerial communication relays for intelligent transportation systems. UAV-assisted communication provides flexible deployment, enhanced coverage, improved line-of-sight communication, and adaptive relaying capabilities. By functioning as airborne relay nodes, UAVs can facilitate stable communication between vehicles while improving reliability and reducing communication interruptions.
+
+This work presents a UAV-assisted semantic communication framework for intelligent vehicular networks using deep learning-based semantic encoding and decoding techniques. The proposed system models realistic vehicular driving scenarios involving vehicle mobility, traffic congestion, emergency braking, overtaking behavior, and ambulance events. Multiple vehicular parameters including speed, acceleration, braking signals, GPS coordinates, and inter-vehicle distance are generated and processed as sequential temporal data. These sequences are then encoded into compact latent semantic representations using an LSTM-based semantic autoencoder architecture.
+
+To further improve semantic feature learning and transmission efficiency, attention mechanisms and Low-Rank Adaptation (LoRA)-based semantic refinement are incorporated into the framework. Multi-Head Attention enables the system to focus on important semantic patterns within the vehicular sequences, while LoRA-based adaptation enhances semantic representation capability with reduced computational complexity. The encoded semantic information is transmitted through a UAV-assisted wireless communication channel modeled under realistic conditions including Rayleigh fading, path loss, additive noise, packet loss, and latency.
+
+At the receiver side, the semantic decoder reconstructs the transmitted vehicular information from the received semantic embeddings. The reconstructed information is then used to perform semantic interpretation of traffic situations such as emergency braking, high-speed driving risk, traffic congestion, stop-and-go conditions, overtaking opportunities, and fast-approaching vehicles. Unlike traditional communication systems that focus only on data recovery, the proposed framework enables intelligent understanding of vehicular scenarios and supports semantic-aware decision-making between communicating vehicles.
+
+The performance of the proposed semantic communication system is evaluated using several metrics including Mean Squared Error (MSE), reconstruction accuracy, Signal-to-Noise Ratio (SNR) analysis, packet loss analysis, and latency-based reaction delay measurements. Comparative analysis with traditional communication approaches is also performed to demonstrate the effectiveness of semantic communication under challenging wireless environments. Various visualizations and event-based analyses are further carried out to examine semantic reconstruction quality, vehicle interaction behavior, and communication robustness.
+
+The proposed framework demonstrates the potential of integrating semantic communication, deep learning, and UAV-assisted networking for future intelligent transportation systems and next-generation wireless communication technologies. By focusing on semantic understanding rather than exact bit-level recovery, the system aims to provide efficient, robust, and context-aware communication for autonomous and connected vehicular environments.
+
+% \newpage
+
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+

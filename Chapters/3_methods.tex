@@ -1,0 +1,828 @@
+\chapter*{3. System Design and Implementation}
+\addcontentsline{toc}{chapter}{3. System Design and Implementation}
+\setcounter{chapter}{3}
+\setcounter{section}{0}
+
+\label{Chapter3}
+
+\begin{sloppypar}
+%----------------------------------------------------------------------------------------
+% \addchaptertocentry{ABSTRACT}
+% \begin{center}
+%     {\centering\large\bfseries ABSTRACT}
+% \end{center}
+The proposed semantic communication framework is designed as an end-to-end intelligent vehicular communication system that integrates deep learning-based semantic encoding, UAV-assisted wireless relaying, realistic vehicular mobility modeling, semantic interpretation, and wireless channel simulation. Unlike conventional communication systems that primarily focus on exact bit-level transmission, the proposed framework focuses on preserving semantic information related to vehicular driving conditions and intelligent traffic scenarios.
+
+The overall system models bidirectional semantic communication between vehicles through a UAV-assisted relay under realistic wireless conditions including path loss, Rayleigh fading, additive noise, packet loss, and communication latency. The system is further enhanced using attention mechanisms and LoRA-based semantic refinement to improve semantic feature learning and communication robustness.
+
+The complete framework consists of the following major components:
+
+\begin{itemize}
+    \item Vehicular data generation and traffic scenario modeling
+    \item Sequential data preprocessing
+    \item LSTM-based semantic encoder-decoder architecture
+    \item Semantic representation extraction
+    \item Multi-Head Attention-based semantic enhancement
+    \item LoRA-based semantic adaptation
+    \item UAV-assisted wireless communication
+    \item Semantic decoding and reconstruction
+    \item Semantic understanding and traffic interpretation
+    \item Closed-loop vehicular interaction and feedback system
+    \item Performance evaluation and visualization
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/System Architecture.jpg}
+    \caption{Overall System Architecture of the Proposed UAV-Assisted Semantic Vehicular Communication Framework}
+    \label{fig:system_architecture}
+\end{figure}
+
+% \newpage
+
+%----------------------------------------------------------------------------------------
+%	SECTION 3.1
+%----------------------------------------------------------------------------------------
+
+\section{Vehicular Data Generation and Traffic Scenario Modeling}
+
+The first stage of the proposed framework involves the generation of realistic vehicular driving data under dynamic traffic environments. Since semantic communication in vehicular systems depends heavily on temporal driving behavior and traffic interactions, realistic vehicular parameters are generated to simulate practical road scenarios.
+
+The system generates synthetic sequential vehicular data for two communicating vehicles, namely Vehicle A and Vehicle B. Multiple vehicular parameters are modeled including speed, acceleration, braking behavior, GPS coordinates, and inter-vehicle distance. Different traffic events are incorporated into the dataset in order to simulate realistic driving conditions.
+
+The generated scenarios include:
+\begin{itemize}
+    \item Traffic congestion events
+    \item Emergency braking conditionss
+    \item Overtaking scenarios
+    \item High-speed vehicle movement
+    \item Stop-and-go traffic conditions
+    \item Ambulance priority events
+    \item Vehicle interaction behavior
+\end{itemize}
+
+Vehicular speed profiles are generated using sinusoidal motion combined with Gaussian noise to simulate realistic driving variability. Shared traffic events are introduced to affect both vehicles simultaneously, while vehicle-specific behaviors such as aggressive acceleration, bus-stop slowdown events, and braking responses are independently modeled.
+
+The positions of the vehicles are dynamically updated using GPS-based mobility equations. Inter-vehicle distance is continuously monitored in order to simulate safe-distance behavior and collision avoidance scenarios.
+
+The generated vehicular dataset forms the semantic source information for the proposed communication framework.
+
+%-----------------------------------
+%	SECTION 2
+%-----------------------------------
+\section{Sequential Data Preprocessing}
+
+After vehicular data generation, the temporal vehicular information is converted into sequential data samples suitable for deep learning-based semantic processing. Since vehicular communication involves time-varying patterns, sequential modeling becomes essential for capturing driving behavior and temporal dependencies.
+
+The generated vehicular data is divided into fixed-length sequences using a sliding window approach. Each sequence contains temporal information corresponding to multiple consecutive timesteps of vehicular behavior.
+
+The sequence creation process enables the deep learning model to learn:
+\begin{itemize}
+    \item Temporal speed variation
+    \item Braking trends
+    \item Vehicle interaction patterns
+    \item Traffic behavior evolution
+    \item Sequential semantic dependencies
+\end{itemize}
+
+The sequence length is selected based on the temporal complexity of vehicular driving behavior.
+
+Before sequence generation, feature normalization is performed using min-max normalization in order to stabilize neural network training and prevent feature imbalance. Continuous vehicular features such as speed, acceleration, GPS coordinates, and inter-vehicle distance are normalized into a bounded numerical range.
+
+The normalized sequential data is then used as input to the semantic encoder.
+%-----------------------------------
+%	SECTION 3
+%-----------------------------------
+
+\section{LSTM-Based Semantic Encoder-Decoder Architecture}
+
+The core semantic processing component of the proposed framework is based on an LSTM-driven semantic autoencoder architecture. The objective of the semantic encoder is to learn compact latent semantic representations of sequential vehicular information while preserving meaningful driving context.
+
+Long Short-Term Memory (LSTM) networks are selected due to their capability to model temporal dependencies in sequential data. Vehicular communication scenarios involve continuously changing traffic conditions and driving patterns, making recurrent neural networks highly suitable for semantic extraction.
+
+The encoder consists of multiple LSTM layers followed by normalization and dropout operations. The first LSTM layer captures low-level temporal patterns, while deeper layers learn higher-level semantic representations related to driving behavior and traffic dynamics.
+
+Layer normalization is applied to stabilize feature distributions during training, while dropout is incorporated to reduce overfitting and improve generalization capability.
+
+The final encoder layer generates a compact latent semantic vector representing the semantic meaning of the vehicular sequence.
+
+Mathematically, the encoder operation can be represented as:
+\begin{equation}
+Z = f_{\text{enc}}(X)
+\end{equation}
+
+where:
+\begin{itemize}
+    \item X represents the sequential vehicular input data
+    \item f_{\text{enc}}(.)$ denotes the semantic encoder
+    \item Z represents the latent semantic embedding
+\end{itemize}
+
+The decoder reconstructs the original vehicular information from the latent semantic embeddings. Dense layers followed by reshaping operations are used to recover sequential vehicular features from the compact latent representation.
+
+The complete semantic autoencoder is trained using Mean Squared Error (MSE) loss in order to minimize reconstruction error between original and reconstructed vehicular sequences.
+
+
+%----------------------------------------------------------------------------------------
+%	SECTION 4
+%----------------------------------------------------------------------------------------
+
+\section{Model Training}
+
+After designing the LSTM-based semantic encoder-decoder architecture, the complete semantic autoencoder model is trained using sequential vehicular data generated from both Vehicle A and Vehicle B. The training process enables the model to learn compact latent semantic representations while preserving important vehicular and traffic-related information.
+
+The normalized vehicular sequences obtained from both vehicles are combined to create a unified training dataset. Each sequence contains temporal information corresponding to vehicle speed, acceleration, braking behavior, GPS coordinates, inter-vehicle distance, and traffic event dynamics. Training on combined sequential data improves the model’s ability to generalize across multiple vehicular driving conditions and communication scenarios.
+
+The semantic autoencoder is trained in an end-to-end manner where the encoder compresses the sequential vehicular information into latent semantic embeddings, and the decoder reconstructs the original sequence from the compressed representation. The objective of the training process is to minimize the reconstruction error between the original vehicular sequence and the reconstructed output sequence.
+
+Mean Squared Error (MSE) loss is used as the optimization objective for training the semantic communication model. The loss function is represented as:
+\begin{equation}
+MSE = \frac{1}{N}\sum_{i=1}^{N}(x_i-\hat{x}_i)^2
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $x_i$ represents the original vehicular feature
+    \item $\hat{x}_i$ represents the reconstructed feature
+    \item $N$ represents the total number of samples
+\end{itemize}
+
+The Adam optimization algorithm is used during training due to its fast convergence capability and efficient handling of deep neural network optimization. Validation splitting is also incorporated during training to monitor generalization performance and reduce overfitting.
+
+The training process allows the semantic encoder to learn meaningful latent representations associated with vehicular driving behavior, traffic congestion patterns, braking events, and vehicle interaction dynamics. These learned semantic embeddings are later transmitted through the UAV-assisted wireless communication framework instead of complete raw vehicular data.
+
+\section{Training Loss Visualisation}
+
+After completion of the semantic autoencoder training process, the training and validation losses are analyzed in order to evaluate the learning performance and convergence behavior of the model. The variation of loss values over multiple training epochs provides important information regarding the capability of the semantic communication framework to reconstruct vehicular information accurately.
+
+During training, the Mean Squared Error (MSE) between the original vehicular sequences and the reconstructed output sequences is continuously monitored for both training data and validation data. The training loss represents the reconstruction error observed on the training dataset, while the validation loss represents the reconstruction error on unseen validation samples.
+
+A gradual decrease in both training and validation losses indicates that the semantic encoder-decoder model successfully learns meaningful latent semantic representations from sequential vehicular data. Stable convergence of the loss curves further demonstrates that the model can generalize effectively across different traffic conditions and vehicular interaction scenarios without severe overfitting.
+
+The training loss visualization also helps in identifying:
+\begin{itemize}
+    \item convergence stability
+    \item learning efficiency
+    \item reconstruction capability
+    \item Toverfitting behavior
+    \item overall semantic learning performance
+\end{itemize}
+
+The plotted loss curves show that the semantic autoencoder gradually improves reconstruction accuracy over training epochs by minimizing semantic reconstruction error. This confirms the effectiveness of the LSTM-based semantic encoder-decoder architecture for learning compact semantic embeddings of vehicular information.
+
+The reduction in reconstruction loss demonstrates that important vehicular features such as speed variation, braking behavior, acceleration trends, and traffic interaction patterns are successfully preserved within the latent semantic space.
+
+\section{Encoder Extraction}
+
+After successful training of the semantic autoencoder model, the encoder component is extracted separately from the complete architecture in order to generate compact semantic representations of vehicular sequences. The extracted encoder acts as the semantic feature extraction module within the proposed communication framework.
+
+The encoder receives sequential vehicular data as input and transforms the high-dimensional temporal information into low-dimensional latent semantic vectors. These latent representations preserve meaningful contextual information related to vehicular behavior while significantly reducing communication overhead.
+
+The encoder mainly learns semantic information associated with:
+\begin{itemize}
+    \item vehicle speed dynamics
+    \item acceleration patterns
+    \item braking behavior
+    \item inter-vehicle interaction
+    \item traffic congestion
+    \item emergency driving events
+\end{itemize}
+
+By separating the encoder from the complete autoencoder architecture, the system can directly generate semantic embeddings without performing immediate reconstruction. These latent semantic vectors are transmitted through the UAV-assisted wireless communication channel instead of complete raw vehicular data.
+
+The extracted semantic representations provide several advantages:
+\begin{itemize}
+    \item reduced transmission bandwidth
+    \item lower communication overhead
+    \item compact semantic information transfer
+    \item improved robustness under noisy channels
+    \item efficient semantic-aware communication
+\end{itemize}
+
+The encoder output represents compressed semantic knowledge of vehicular driving conditions and forms the core semantic information transmitted between vehicles in the proposed framework.
+
+The generated latent semantic vectors are later enhanced using attention mechanisms and LoRA-based semantic adaptation before wireless transmission through the UAV relay system.
+
+\section{Decoder Extraction}
+
+After extracting the semantic encoder, the decoder component is also separated from the trained semantic autoencoder architecture in order to reconstruct vehicular information from the received latent semantic embeddings. The decoder functions as the semantic reconstruction module within the proposed communication framework.
+
+The extracted decoder receives compact semantic vectors as input and reconstructs the original sequential vehicular information including speed, acceleration, braking behavior, GPS coordinates, and inter-vehicle distance. The decoder enables recovery of meaningful vehicular information from compressed semantic representations transmitted through the UAV-assisted wireless communication channel.
+
+The decoder architecture consists of dense reconstruction layers followed by reshaping operations that convert latent semantic embeddings back into sequential vehicular data. During training, the decoder learns the relationship between compressed latent semantic vectors and original vehicular sequences, allowing it to reconstruct semantic information efficiently even under noisy wireless conditions.
+
+The semantic reconstruction process helps preserve:
+\begin{itemize}
+    \item temporal vehicular behavior
+    \item traffic interaction patterns
+    \item emergency driving events
+    \item braking conditions
+    \item contexual traffic information
+\end{itemize}
+
+The extracted decoder is later used at the receiver side to reconstruct semantic information received from neighboring vehicles through the UAV relay. The reconstructed vehicular sequences are then utilized for semantic interpretation, traffic understanding, and intelligent vehicular decision-making.
+
+The separation of encoder and decoder components allows independent semantic transmission and reconstruction, enabling efficient semantic communication between vehicles while reducing unnecessary raw data transfer.
+
+\section{Semantic Representation Extraction}
+
+After extracting the semantic encoder, latent semantic representations are generated for both Vehicle A and Vehicle B using the trained encoder network. The semantic encoder transforms high-dimensional sequential vehicular information into compact latent semantic vectors that preserve meaningful contextual information related to traffic behavior and vehicle interaction dynamics.
+
+The generated semantic embeddings contain compressed information associated with:
+\begin{itemize}
+    \item vehicle speed variation
+    \item acceleration trends
+    \item braking behavior
+    \item GPS-based mobility patterns
+    \item inter-vehicle distance
+    \item traffic event conditions
+\end{itemize}
+
+Instead of transmitting complete raw vehicular sequences through the wireless communication channel, the proposed framework transmits these compact semantic representations. This significantly reduces communication overhead and bandwidth requirements while preserving important semantic meaning required for intelligent vehicular decision-making.
+
+The semantic representation extraction process enables the framework to focus on meaningful vehicular information rather than exact low-level data transmission. The generated latent vectors act as semantic features that summarize the driving behavior and traffic state of each vehicle.
+
+The extracted semantic vectors are represented as low-dimensional embeddings obtained from the latent layer of the trained semantic encoder. These semantic embeddings form the primary information transmitted through the UAV-assisted wireless communication system.
+
+The semantic extraction stage provides several advantages including:
+\begin{itemize}
+    \item efficient semantic-aware transmission
+    \item reduced communication redundancy
+    \item improved robustness under noisy wireless conditions
+    \item compact feature representation
+    \item enhanced semantic understanding capability
+\end{itemize}
+
+The extracted semantic vectors are later processed using Multi-Head Attention and LoRA-based semantic enhancement before transmission through the wireless communication channel.
+
+\section{Multi-Head Attention-Based Enhancement}
+
+In order to improve semantic feature learning and contextual understanding, a Multi-Head Attention mechanism is incorporated into the proposed semantic communication framework. The attention module enhances the latent semantic representations generated by the encoder by allowing the model to focus on important semantic relationships within vehicular sequences.
+
+Vehicular communication environments contain multiple dynamic events such as emergency braking, rapid acceleration, overtaking behavior, traffic congestion, and high-speed interactions. Not all semantic features contribute equally to understanding these driving conditions. The attention mechanism helps identify and prioritize important semantic patterns associated with critical vehicular situations.
+
+The Multi-Head Attention layer processes the latent semantic embeddings generated from both Vehicle A and Vehicle B and produces enhanced semantic representations by learning correlations among different semantic dimensions. Multiple attention heads operate simultaneously to capture different contextual relationships present within the vehicular data.
+
+The attention operation is mathematically represented as:
+\begin{equation}
+Attention(Q,K,V)=Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $Q$ represents the query vectors
+    \item $K$ represents the key vectors
+    \item $V$ represents the value vectors
+    \item $d_k$ represents the scaling dimension
+\end{itemize}
+
+The enhanced semantic representations generated by the attention mechanism preserve important contextual information related to traffic conditions and vehicular interactions more effectively than direct latent embeddings alone.
+
+The Multi-Head Attention module improves:
+\begin{itemize}
+    \item semantic feature refinement
+    \item contexual awareness
+    \item traffic event representation
+    \item semantic robustness
+    \item overall communication reliability
+\end{itemize}
+
+The attention-enhanced semantic embeddings are then forwarded to the LoRA-based semantic adaptation module before wireless transmission through the UAV-assisted communication channel.
+
+\section{LoRA-Based Semantic Adaptation}
+
+To further improve semantic feature refinement and transmission efficiency, Low-Rank Adaptation (LoRA) is incorporated into the proposed semantic communication framework. The LoRA module enhances the semantic representations generated by the Multi-Head Attention mechanism while maintaining low computational complexity suitable for real-time vehicular communication systems.
+
+Traditional deep learning adaptation methods often require updating a large number of trainable parameters, leading to increased computational cost and memory usage. In contrast, LoRA introduces lightweight low-rank trainable layers that refine semantic information efficiently without modifying the complete model structure.
+
+In the proposed framework, the attention-enhanced semantic embeddings are passed through two lightweight dense layers:
+\begin{itemize}
+    \item a dimensionality reduction layer
+    \item a semantic reconstruction layer
+\end{itemize}
+
+The first layer compresses the semantic features into a lower-dimensional representation, while the second layer projects the compressed features back into the original semantic space. The resulting semantic refinement is then added to the original semantic embedding using residual learning.
+
+The LoRA-based semantic adaptation process can be represented as:
+\begin{equation}
+Z_{final} = Z + BA(Z)
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $Z$ represents the original semantic embedding
+    \item $A(.)$ represents the low-rank projection layer
+    \item $B(.)$ represents the reconstruction layer
+    \item $Z_{final}$ represents the refined semantic embedding
+\end{itemize}
+
+The LoRA module improves:
+\begin{itemize}
+    \item semantic representation quality
+    \item contextual semantic learning
+    \item communication robustness
+    \item feature adaptation capability
+\end{itemize}
+
+Since LoRA uses low-rank trainable transformations, the computational overhead remains significantly lower compared to full-scale parameter adaptation techniques. This makes the framework more suitable for intelligent vehicular communication systems where low latency and computational efficiency are important.
+
+The refined semantic embeddings generated after LoRA adaptation are transmitted through the UAV-assisted wireless communication channel for bidirectional semantic communication between vehicles.
+
+\section{UAV Trajectory and Distance Modeling}
+
+The proposed semantic communication framework utilizes an Unmanned Aerial Vehicle (UAV) as an aerial relay node to enable reliable bidirectional semantic communication between vehicles. In highly dynamic vehicular environments, direct vehicle-to-vehicle communication may become unreliable due to long communication distances, urban obstacles, signal blockage, interference, and wireless fading. The UAV-assisted relay helps improve communication coverage, transmission reliability, and semantic information delivery under such challenging wireless conditions.
+
+In the proposed framework, the UAV follows a predefined aerial trajectory while maintaining communication links with both Vehicle A and Vehicle B. The UAV mobility is modeled using continuous trajectory equations that simulate realistic aerial movement over the vehicular communication region.
+
+The UAV trajectory is generated using circular motion equations in order to simulate continuous aerial coverage over moving vehicles. The UAV coordinates vary dynamically with time, enabling adaptive communication support for both transmitting and receiving vehicles.
+
+The UAV trajectory equations are represented as:
+\begin{equation}
+x_u = R \cos(\omega t)
+\end{equation}
+\begin{equation}
+y_u = R \sin(\omega t)
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $x_u$ and $y_u$ represent the UAV coordinates
+    \item $R$ represents the UAV trajectory radius
+    \item $\omega$ represents the angular velocity
+    \item $t$ represents time
+\end{itemize}
+
+The UAV maintains a fixed altitude during communication. The distance between the UAV and each vehicle is calculated using three-dimensional Euclidean distance equations. These distances are later used for path-loss computation and wireless channel modeling.
+
+The distance between the UAV and a vehicle is calculated as:
+\begin{equation}
+d = \sqrt{(x_u-x_v)^2 + (y_u-y_v)^2 + h^2}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $x_u, y_u$ represent UAV coordinates
+    \item $x_v, y_v$ represent vehicle coordinates
+    \item $h$ represents UAV altitude
+    \item $d$ represents the communication distance between the UAV and vehicle
+\end{itemize}
+
+The calculated UAV-to-vehicle distances play an important role in:
+\begin{itemize}
+    \item path loss modeling
+    \item wireless signal attenuation
+    \item communication reliability analysis
+    \item $d$ realistic semantic transmission simulation
+\end{itemize}
+
+Dynamic UAV positioning allows the proposed framework to simulate realistic aerial relaying conditions for intelligent vehicular communication systems.
+
+\section{Path Loss Modeling}
+
+In wireless vehicular communication systems, transmitted signals experience attenuation as the communication distance between transmitting and receiving nodes increases. This attenuation, commonly referred to as path loss, significantly affects signal strength, communication reliability, and semantic reconstruction performance. Therefore, realistic path-loss modeling is incorporated into the proposed framework in order to simulate practical UAV-assisted vehicular communication conditions.
+
+The path-loss model is applied to semantic transmission links established between the UAV and communicating vehicles. Since the UAV acts as an aerial relay node, the communication quality depends strongly on the UAV-to-vehicle distance calculated during trajectory modeling.
+
+In the proposed framework, path loss is modeled using the inverse-square propagation law, where signal power decreases proportionally with the square of the communication distance. The path-loss factor is computed separately for:
+
+\begin{itemize}
+    \item Vehicle A to UAV communication
+    \item Vehicle B to UAV communication
+\end{itemize}
+
+The path-loss equation is represented as:
+\begin{equation}
+PL = \left(\frac{1}{d}\right)^2
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $PL$ represents the path-loss attenuation
+    \item $d$ represents the communication distance between the UAV and the vehicle
+\end{itemize}
+
+As the UAV moves farther away from a vehicle, the communication distance increases, resulting in higher signal attenuation and reduced received semantic signal strength. Conversely, shorter communication distances improve semantic transmission quality and reduce reconstruction error.
+
+The path-loss model directly affects:
+\begin{itemize}
+    \item received signal power
+    \item semantic transmission quality
+    \item wireless communication reliability
+    \item packet loss probability
+    \item semantic reconstruction performance
+\end{itemize}
+
+The calculated path-loss values are later incorporated into the wireless channel model together with Rayleigh fading, additive noise, packet loss, and communication latency in order to simulate realistic wireless transmission conditions for semantic communication.
+
+The inclusion of realistic path-loss modeling improves the practical relevance of the proposed framework and enables accurate evaluation of UAV-assisted semantic vehicular communication performance under varying communication distances.
+
+\section{Wireless Channel Modeling}
+
+In practical vehicular communication systems, wireless transmission is affected by several channel impairments such as fading, additive noise, packet loss, latency, and signal attenuation. These impairments degrade communication quality and reduce the reliability of transmitted information. Therefore, realistic wireless channel modeling is incorporated into the proposed semantic communication framework in order to simulate practical UAV-assisted vehicular communication environments.
+
+The proposed system uses a two-hop UAV-assisted communication model for semantic information exchange between vehicles. Instead of direct vehicle-to-vehicle communication, semantic information is transmitted through an intermediate UAV relay.
+
+The communication process takes place in two stages:
+
+\begin{itemize}
+    \item Vehicle A transmits semantic information to the UAV
+    \item the UAV forwards the received semantic information to Vehicle B
+\end{itemize}
+
+Similarly:
+\begin{itemize}
+    \item Vehicle B transmits semantic information to the UAV
+    \item the UAV forwards the received semantic information to Vehicle A
+\end{itemize}
+
+Each communication stage experiences separate wireless channel effects such as fading, noise, packet loss, and signal attenuation. Therefore, independent wireless channel modeling is applied for:
+\begin{itemize}
+    \item Vehicle-to-UAV communication
+    \item UAV-to-vehicle communication
+\end{itemize}
+
+The wireless communication model incorporates:
+\begin{itemize}
+    \item Rayleigh fading
+    \item additive white Gaussian noise
+    \item communication latency
+    \item packet loss
+    \item path-loss attenuation
+\end{itemize}
+
+Rayleigh fading is used to model multipath propagation effects commonly observed in vehicular wireless communication environments. Random fading coefficients are generated to simulate variations in wireless signal strength caused by mobility, reflections, and environmental scattering.
+
+The received semantic signal is represented as:
+\begin{equation}
+Y = hX + n
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $X$ represents the transmitted semantic embedding
+    \item $h$ represents the wireless fading coefficient
+    \item $n$ represents additive noise
+    \item $Y$ represents the received semantic signal
+\end{itemize}
+
+Signal-to-Noise Ratio (SNR) control is incorporated into the framework in order to evaluate semantic communication performance under varying noise conditions. Different SNR levels are simulated by adjusting the variance of additive noise during transmission.
+
+Communication latency is also introduced into the framework to simulate transmission delay in vehicular communication systems. Delayed semantic transmission affects reaction timing and semantic interpretation performance, especially during emergency traffic events.
+
+Packet loss is modeled probabilistically based on received semantic signal power. Weak semantic signals have a higher probability of packet loss, while stronger signals are transmitted more reliably.
+
+The wireless channel model allows the proposed framework to evaluate:
+\begin{itemize}
+    \item semantic transmission robustness
+    \item reconstruction quality
+    \item communication reliability
+    \item latency sensitivity
+    \item semantic understanding performance under realistic wireless conditions
+\end{itemize}
+
+By incorporating practical wireless impairments into the communication pipeline, the proposed framework provides a more realistic representation of UAV-assisted semantic vehicular communication systems.
+
+\section{Bidirection Semantic Communication}
+
+After applying wireless channel effects, bidirectional semantic communication is performed between the two vehicles through the UAV relay system. The proposed framework enables semantic information exchange in both communication directions:
+\begin{itemize}
+    \item Vehicle A to Vehicle B
+    \item Vehicle B to Vehicle A
+\end{itemize}
+
+Instead of transmitting complete raw vehicular data, compact latent semantic embeddings generated by the semantic encoder are transmitted through the UAV-assisted wireless communication channel. This significantly reduces communication overhead while preserving meaningful traffic-related information required for intelligent vehicular decision-making.
+
+For communication from Vehicle A to Vehicle B, the semantic embeddings generated from Vehicle A are first transmitted to the UAV through the wireless channel. The UAV then forwards the received semantic information to Vehicle B through another wireless communication link. Similarly, semantic embeddings generated from Vehicle B are transmitted to the UAV and then forwarded to Vehicle A.
+
+During transmission, the semantic embeddings experience:
+\begin{itemize}
+    \item path loss attenuation
+    \item Rayleigh fading
+    \item additive noise
+    \item communication latency
+    \item packet loss
+\end{itemize}
+
+The received semantic signals are then passed to the semantic decoder at the receiver side for reconstruction of vehicular information.
+
+The bidirectional communication framework enables both vehicles to continuously exchange semantic information related to:
+\begin{itemize}
+    \item vehicle speed
+    \item acceleration
+    \item braking behavior
+    \item traffic conditions
+    \item surrounding driving situations
+\end{itemize}
+
+This semantic exchange allows vehicles to develop contextual awareness of neighboring vehicle behavior and traffic conditions without requiring complete raw data transmission.
+
+The proposed bidirectional semantic communication system improves:
+\begin{itemize}
+    \item communication efficiency
+    \item semantic understanding capability
+    \item wireless transmission robustness
+    \item intelligent vehicular interaction performance
+\end{itemize}
+
+The framework also enables real-time semantic-aware cooperation between vehicles, which is important for future intelligent transportation systems and autonomous driving applications.
+
+\section{Semantic Decoding and Reconstruction}
+
+After bidirectional semantic transmission through the UAV-assisted wireless communication channel, the received semantic embeddings are passed to the semantic decoder for reconstruction of vehicular information. The decoder reconstructs meaningful vehicular features from the compressed latent semantic representations received at the destination vehicle.
+
+The semantic decoder receives noisy and channel-affected semantic embeddings and attempts to recover the original vehicular sequence information. The reconstruction process enables recovery of:
+\begin{itemize}
+    \item vehicle speed
+    \item acceleration behavior
+    \item braking conditions
+    \item GPS coordinates
+    \item inter-vehicle distance
+    \item traffic-related driving patterns
+\end{itemize}
+
+The decoder architecture consists of dense reconstruction layers followed by reshaping operations that convert the received latent semantic vectors back into sequential vehicular data. Since the decoder was trained jointly with the semantic encoder during the autoencoder training stage, it learns how to reconstruct meaningful vehicular information from compact semantic embeddings.
+
+The reconstructed vehicular information is represented as sequential semantic outputs corresponding to the original transmitted driving behavior. Although wireless channel impairments such as fading, noise, packet loss, and latency may introduce reconstruction errors, the semantic communication framework attempts to preserve the important semantic meaning required for intelligent traffic understanding.
+
+The reconstruction process allows the receiving vehicle to interpret surrounding driving conditions and neighboring vehicle behavior without requiring exact bit-level recovery of raw data.
+
+The reconstructed semantic outputs are later used for:
+\begin{itemize}
+    \item semantic interpretation
+    \item traffic understanding
+    \item event analysis
+    \item intelligent vehicular decision-making
+\end{itemize}
+
+The effectiveness of the semantic reconstruction process is evaluated using performance metrics such as Mean Squared Error (MSE), reconstruction accuracy, Signal-to-Noise Ratio (SNR) analysis, and latency-based performance evaluation.
+
+\section{Performance Evaluation Using Mean Squared Error}
+
+After semantic decoding and reconstruction, the performance of the proposed semantic communication framework is evaluated by comparing the reconstructed vehicular information with the original transmitted vehicular data. Mean Squared Error (MSE) is used as the primary performance metric for evaluating semantic reconstruction quality and communication accuracy.
+
+MSE measures the average squared difference between the original vehicular features and the reconstructed semantic outputs. Lower MSE values indicate better semantic reconstruction performance and higher communication reliability.
+
+The reconstructed semantic outputs are compared against the original vehicular sequences corresponding to:
+\begin{itemize}
+    \item speed
+    \item acceleration
+    \item braking behavior
+    \item GPS coordinates
+    \item inter-vehicle distance
+    \item ambulance event indicators
+\end{itemize}
+
+The Mean Squared Error is calculated as:
+\begin{equation}
+MSE = \frac{1}{N}\sum_{i=1}^{N}(x_i-\hat{x}_i)^2
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $x_i$ represents the original vehicular feature
+    \item $\hat{x}_i$ represents the reconstructed vehicular feature
+    \item $N$ represents the total number of samples
+\end{itemize}
+
+In addition to overall reconstruction error, feature-wise MSE analysis is also performed in order to evaluate reconstruction quality for individual vehicular parameters such as speed, acceleration, braking signals, and GPS coordinates.
+
+The performance evaluation helps analyze:
+\begin{itemize}
+    \item semantic reconstruction capability
+    \item transmission robustness
+    \item feature preservation quality
+    \item communication reliability
+    \item the effectiveness of semantic transmission under realistic wireless channel conditions
+\end{itemize}
+
+The obtained results demonstrate the capability of the proposed semantic communication framework to preserve meaningful vehicular information even under noisy wireless environments affected by fading, packet loss, and communication latency.
+
+\section{Traditional versus Semantic Communication Comparison}
+
+In order to analyze the effectiveness of the proposed semantic communication framework, a comparative study is performed between traditional wireless communication and the proposed UAV-assisted semantic communication system. The comparison evaluates the ability of both communication approaches to preserve meaningful vehicular information under realistic wireless channel conditions.
+
+In the traditional communication approach, vehicular data is transmitted directly through the wireless channel without semantic feature extraction or semantic-aware encoding. The transmitted signals experience wireless impairments such as fading, path loss, and additive noise, which degrade transmission quality and increase reconstruction error at the receiver side.
+
+In contrast, the proposed semantic communication framework first extracts compact semantic representations from vehicular sequences using the semantic encoder. These semantic embeddings are then transmitted through the UAV-assisted wireless communication channel and reconstructed using the semantic decoder. Instead of focusing on exact bit-level recovery, the proposed framework prioritizes preservation of meaningful semantic information related to vehicular driving behavior and traffic conditions.
+
+The comparison is performed using Mean Squared Error (MSE) analysis for:
+\begin{itemize}
+    \item traditional communication
+    \item semantic communication
+\end{itemize} 
+
+The evaluation is carried out simultaneously for bidirectional communication between Vehicle A and Vehicle B.
+
+The obtained results demonstrate that the proposed semantic communication framework achieves lower reconstruction error and improved semantic preservation compared to conventional communication methods under noisy wireless environments.
+
+The semantic communication framework provides several advantages over traditional communication systems, including:
+\begin{itemize}
+    \item reduced communication overhead
+    \item efficient semantic information transmission
+    \item improved robustness against wireless impairments
+    \item better preservation of meaningful traffic information
+    \item enhanced communication efficiency under low Signal-to-Noise Ratio (SNR) conditions
+\end{itemize}
+
+The comparison further highlights the importance of semantic-aware communication for future intelligent vehicular networks and autonomous transportation systems.
+
+\section{Semantic Understanding and Traffic Interpretation}
+
+One of the most important components of the proposed framework is semantic understanding of vehicular behavior and traffic conditions using reconstructed semantic information. Unlike conventional communication systems that mainly focus on recovering transmitted data, the proposed semantic communication framework enables intelligent interpretation of surrounding traffic scenarios and driving behavior.
+
+After semantic decoding and reconstruction, the reconstructed vehicular information obtained from bidirectional communication is jointly analyzed in order to perform simultaneous semantic understanding between Vehicle A and Vehicle B. Both vehicles continuously exchange semantic information through the UAV-assisted communication system and interpret neighboring vehicle behavior in real time.
+
+The semantic interpretation process analyzes reconstructed vehicular parameters including:
+\begin{itemize}
+    \item speed
+    \item acceleration
+    \item braking behavior
+    \item inter-vehicle distance
+\end{itemize}
+
+Using adaptive threshold-based semantic logic, the framework identifies multiple traffic scenarios and driving conditions such as:
+\begin{itemize}
+    \item emergency braking
+    \item traffic congestion
+    \item high-speed driving risk
+    \item fast approaching vehicles
+    \item overtaking opportunities
+    \item stop-and-go traffic
+    \item normal driving conditions
+\end{itemize}
+
+The semantic understanding module allows Vehicle A to understand the driving behavior of Vehicle B and Vehicle B to understand the driving behavior of Vehicle A simultaneously.
+
+This bidirectional semantic interpretation improves contextual awareness and enables intelligent cooperative vehicular interaction under dynamic traffic environments.
+
+The framework performs semantic interpretation by analyzing relationships between reconstructed vehicular features and surrounding traffic conditions. For example:
+\begin{itemize}
+    \item sudden deceleration combined with braking signals may indicate emergency braking
+    \item low speed with repeated acceleration patterns may indicate traffic congestion
+    \item high-speed vehicle movement with decreasing inter-vehicle distance may indicate collision risk or fast-approaching traffic
+\end{itemize}
+
+The semantic understanding process enables vehicles to make context-aware decisions without requiring complete raw data exchange. Instead of relying on exact bit-level reconstruction, the system focuses on preserving meaningful semantic information required for intelligent traffic understanding.
+
+The proposed semantic interpretation framework improves:
+\begin{itemize}
+    \item situational awareness
+    \item intelligent traffic understanding
+    \item semantic-aware vehicular cooperation
+    \item autonomous driving support capability
+\end{itemize}
+
+The semantic outputs generated during interpretation are later used for closed-loop vehicular feedback, event timeline analysis, and intelligent interaction modeling.
+
+\section{Closed-Loop Vehicular Feedback System}
+
+The proposed framework incorporates a closed-loop semantic feedback mechanism that enables intelligent interaction between communicating vehicles based on semantic understanding of surrounding traffic conditions. After semantic interpretation of reconstructed vehicular information, both vehicles dynamically adjust their driving behavior according to the semantic meaning extracted from neighboring vehicle activity.
+
+Unlike conventional communication systems where vehicles only exchange raw information, the proposed semantic communication framework enables semantic-aware cooperative behavior between vehicles. The semantic feedback system allows both vehicles to continuously respond to changing traffic situations in real time.
+
+The feedback mechanism operates simultaneously for both Vehicle A and Vehicle B. Each vehicle interprets reconstructed semantic information received from the neighboring vehicle and modifies its driving behavior accordingly.
+
+For example:
+\begin{itemize}
+    \item if one vehicle detects emergency braking behavior from the neighboring vehicle, it immediately reduces speed in order to avoid collision
+    \item if a vehicle detects slow-moving traffic ahead, it adjusts its speed to maintain safe inter-vehicle distance
+    \item if overtaking conditions are identified, vehicles modify their speed behavior accordingly
+\end{itemize}
+
+The feedback mechanism continuously updates:
+\begin{itemize}
+    \item vehicle speed
+    \item acceleration behavior
+    \item braking response
+    \item interaction dynamics
+\end{itemize}
+
+The closed-loop semantic interaction system improves:
+\begin{itemize}
+    \item cooperative vehicular behavior
+    \item traffic safety
+    \item situational awareness
+    \item communication iintelligence
+    \item real-time traffic adaptation capability
+\end{itemize}
+
+The proposed framework demonstrates how semantic communication can support intelligent vehicular cooperation by enabling vehicles to react directly to semantic understanding of surrounding driving conditions instead of relying solely on exact raw data transmission.
+
+The semantic feedback loop further contributes toward the development of future autonomous transportation systems and intelligent connected vehicular networks.
+
+\section{Event Timeline Tracking}
+
+In order to analyze the temporal evolution of vehicular driving conditions and semantic events, the proposed framework incorporates an event timeline tracking mechanism. The event timeline module records and visualizes semantic driving events identified during semantic interpretation of reconstructed vehicular information.
+
+After semantic understanding is performed, traffic-related events are continuously monitored over time using reconstructed vehicular parameters. 
+
+The framework identifies multiple semantic traffic events including:
+\begin{itemize}
+    \item emergency braking
+    \item braking behavior
+    \item traffic congestion
+    \item high speed risk
+    \item fast approaching vehicles
+    \item normal driving conditions
+\end{itemize}
+
+Each detected event is associated with a specific time index, allowing the framework to generate a chronological representation of semantic vehicular activity throughout the communication process.
+
+The event timeline tracking mechanism helps analyze:
+\begin{itemize}
+    \item temporal traffic behavior
+    \item vehicle interaction dynamics
+    \item driving condition transitions
+    \item semantic event frequency
+    \item traffic scenario evolution over time
+\end{itemize}
+
+In order to improve visualization clarity, repeated consecutive events are compressed into simplified timeline segments. This enables easier interpretation of semantic traffic patterns and reduces redundant event representation.
+
+The generated event timeline provides insight into how vehicular driving behavior changes dynamically during semantic communication and wireless transmission under varying traffic conditions.
+
+The event tracking mechanism further demonstrates the capability of the proposed semantic communication framework to preserve meaningful traffic semantics over time despite wireless channel impairments such as fading, noise, latency, and packet loss.
+
+\section{Before versus After Semantic Reconstruction Analysis}
+
+To evaluate the effectiveness of the proposed semantic communication framework, a comparative analysis is performed between the original vehicular information and the reconstructed semantic outputs obtained after wireless transmission and semantic decoding. This analysis helps examine how effectively the proposed framework preserves meaningful vehicular information under realistic wireless channel conditions.
+
+The original vehicular signals are compared with the reconstructed semantic outputs obtained after:
+\begin{itemize}
+    \item semantic encoding
+    \item UAV-assisted wireless transmission
+    \item channel impairments
+    \item semantic decoding
+\end{itemize}
+
+The analysis provides a direct visualization of semantic preservation capability and reconstruction quality within the proposed framework.
+
+The comparison focuses on:
+\begin{itemize}
+    \item similarity between original and reconstructed signals
+    \item preservation of temporal vehicular behavior
+    \item reconstruction of braking events
+    \item acceleration trend recovery
+    \item semantic consistency under noisy wireless conditions
+\end{itemize}
+
+The reconstructed vehicular outputs closely follow the behavior of the original signals, demonstrating that the semantic communication framework successfully preserves important traffic-related semantic information even in the presence of fading, noise, packet loss, and latency.
+
+The before-versus-after analysis further highlights:
+\begin{itemize}
+    \item robustness of semantic transmission
+    \item effectiveness of latent semantic representation learning
+    \item the capability of the decoder to reconstruct meaningful vehicular information from compressed semantic embeddings
+\end{itemize}
+
+Although minor reconstruction deviations may occur due to wireless channel impairments, the framework successfully maintains the semantic meaning required for intelligent traffic understanding and vehicular decision-making.
+
+This analysis demonstrates the practical feasibility of semantic communication for intelligent vehicular systems where preservation of semantic meaning is more important than exact bit-level recovery.
+
+\section{SNR versus MSE and Accuracy Analysis}
+
+To evaluate the robustness of the proposed semantic communication framework under different wireless noise conditions, Signal-to-Noise Ratio (SNR) versus Mean Squared Error (MSE) and reconstruction accuracy analysis is performed. This analysis helps examine how communication performance varies with changing channel quality during semantic transmission.
+
+In wireless communication systems, SNR represents the ratio between signal power and noise power. Higher SNR values indicate better channel quality and lower noise interference, while lower SNR values correspond to more challenging communication environments.
+
+The proposed framework evaluates semantic communication performance under multiple SNR levels by introducing different noise conditions during wireless transmission of semantic embeddings. For each SNR value, the received semantic information is decoded and reconstructed, and the reconstruction performance is analyzed.
+
+Mean Squared Error (MSE) is used to measure reconstruction error between original vehicular information and reconstructed semantic outputs, while reconstruction accuracy measures the proportion of semantic features successfully reconstructed within a predefined tolerance range.
+
+As the SNR value increases, wireless noise interference decreases, resulting in lower reconstruction error and higher semantic reconstruction accuracy. Conversely, lower SNR conditions introduce stronger noise effects, leading to increased semantic distortion and reconstruction error.
+
+Despite wireless noise impairments, the proposed semantic communication framework maintains meaningful semantic understanding even under relatively low SNR conditions. This demonstrates the robustness of deep learning-based semantic communication compared to conventional communication approaches that rely heavily on exact bit-level recovery.
+
+The SNR analysis further validates:
+\begin{itemize}
+    \item effectiveness of semantic encoding
+    \item robustness of latent semantic embeddings
+    \item the capability of the decoder to reconstruct meaningful vehicular information under noisy wireless environments
+\end{itemize}
+
+The obtained results demonstrate that the proposed UAV-assisted semantic communication framework can achieve reliable semantic transmission and intelligent traffic understanding under varying wireless channel conditions.
+
+\section{Latency versus Reaction Delay Analysis}
+
+In intelligent vehicular communication systems, communication latency plays an important role in determining the effectiveness of real-time semantic understanding and vehicular response behavior. Delays in semantic information transmission can affect reaction timing during critical traffic situations such as emergency braking, collision avoidance, and high-speed vehicle interaction. Therefore, latency versus reaction delay analysis is performed in the proposed framework to evaluate the impact of communication delay on semantic-aware vehicular response.
+
+Communication latency is introduced into the semantic transmission process by delaying semantic embeddings during wireless communication between vehicles through the UAV relay system. Different latency levels are simulated in order to analyze how delayed semantic transmission affects semantic interpretation and vehicular reaction performance.
+
+The analysis focuses on braking-related traffic events where timely semantic understanding is essential for safe vehicular operation. Reconstructed vehicular speed information is analyzed to identify braking events using acceleration-based semantic logic.
+
+Reaction delay is defined as the time difference between the occurrence of a braking event in the original vehicular signal and the corresponding braking response identified in the reconstructed semantic signal.
+
+The latency analysis helps evaluate:
+\begin{itemize}
+    \item real-time semantic communication capability
+    \item responsiveness of semantic interpretation
+    \item braking event detection performance
+    \item the impact of communication delay on intelligent vehicular behavior
+\end{itemize}
+
+As communication latency increases, semantic information reaches the receiving vehicle later, resulting in increased reaction delay during traffic event interpretation. Lower latency values allow faster semantic understanding and more immediate vehicular response behavior.
+
+The analysis demonstrates the importance of low-latency semantic communication for intelligent transportation systems and autonomous driving applications where rapid response to surrounding traffic conditions is critical.
+
+Despite the presence of communication delay, the proposed framework is capable of preserving meaningful braking-related semantic information and maintaining stable semantic understanding performance under moderate latency conditions.
+\end{sloppypar}
